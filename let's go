@@ -1,1 +1,160 @@
-1k
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Promotion 🎁</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .container {
+        position: relative;
+    }
+
+    .gift {
+        width: 220px;
+        height: 220px;
+        background: #ff4d6d;
+        border-radius: 15px;
+        position: relative;
+        margin: auto;
+        transition: transform 0.8s ease;
+    }
+
+    .gift::before {
+        content: "";
+        position: absolute;
+        width: 40px;
+        height: 220px;
+        background: white;
+        left: 90px;
+    }
+
+    .gift::after {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 40px;
+        background: white;
+        top: 90px;
+    }
+
+    .lid {
+        width: 240px;
+        height: 50px;
+        background: #ff758f;
+        border-radius: 15px;
+        position: absolute;
+        top: -25px;
+        left: -10px;
+        transition: transform 1s ease;
+        transform-origin: left;
+    }
+
+    button {
+        margin-top: 30px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        background: white;
+        color: #ff4d6d;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .message {
+        display: none;
+        margin-top: 30px;
+        color: white;
+        animation: fadeIn 2s ease;
+    }
+
+    .message h1 {
+        font-size: 2rem;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        top: -20px;
+        animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(120vh) rotate(720deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="gift" id="gift">
+        <div class="lid" id="lid"></div>
+    </div>
+
+    <button onclick="openGift()">🎁 Open</button>
+
+    <div class="message" id="message">
+        <h1>🎉 Congratulations! 🎉</h1>
+        <p>You have officially been promoted to my <b>Home Gal</b> 😁💕</p>
+        <p>Benefits include unlimited vibes, premium gist, and occasional wahala. 😂🤝</p>
+    </div>
+</div>
+
+<script>
+function openGift() {
+    document.getElementById("lid").style.transform = "rotate(-120deg)";
+    document.getElementById("gift").style.transform = "scale(0.9)";
+    document.getElementById("message").style.display = "block";
+
+    for (let i = 0; i < 80; i++) {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor =
+            `hsl(${Math.random() * 360}, 100%, 50%)`;
+
+        confetti.style.animationDuration =
+            (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 3000);
+    }
+}
+</script>
+
+</body>
+</html>
